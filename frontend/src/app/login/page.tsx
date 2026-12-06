@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, LogIn } from "lucide-react";
+import { AlertTriangle, Loader2, LogIn } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
@@ -63,6 +63,21 @@ export default function LoginPage() {
             <ErrorState title="Sign In Failed" message={errorMsg} />
           </div>
         )}
+
+        <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <div>
+            <p className="font-semibold">Notice: Google Login is in Testing Phase</p>
+            <p className="mt-0.5 text-amber-800">
+              Google OAuth only allows approved test accounts right now. If Google Sign-In fails
+              for your account, please{" "}
+              <Link href="/register" className="font-semibold underline hover:text-amber-950">
+                create an account
+              </Link>{" "}
+              or use the email &amp; password form below.
+            </p>
+          </div>
+        </div>
 
         <button
           type="button"
